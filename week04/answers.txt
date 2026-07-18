@@ -1,0 +1,33 @@
+========================================================================
+BÀI LÀM: HW04 - CẤU HÌNH VÀ GIAO TIẾP NGOẠI VI GPIO TRÊN STM32F103
+File: answers.txt
+========================================================================
+
+Task 5: LED phản hồi sử dụng CÁCH 2 (điều khiển qua Firmware - GPIO PC13)
+Link video demo: [ĐIỀN LINK YOUTUBE/GOOGLE DRIVE CỦA BẠN VÀO ĐÂY]
+
+------------------------------------------------------------------------
+Task 1 (Kiến trúc Phần cứng): Bản chất các chế độ GPIO
+------------------------------------------------------------------------
+
+1.1: Phối hợp đóng/ngắt của cặp Transistor PMOS và NMOS trong chế độ Push-Pull:
+- Trong cấu trúc nội tại của chân GPIO Output Push-Pull, hai transistor PMOS (phía trên, nối nguồn VDD 3.3V) và NMOS (phía dưới, nối đất VSS 0V) hoạt động như một cặp công tắc luân phiên:
+  + Khi cấu hình chân ở mức logic 1 (3.3V): PMOS sẽ ĐÓNG (Dẫn điện) và NMOS sẽ MỞ (Ngắt điện). Dòng điện từ nguồn 3.3V đi qua PMOS ra thẳng chân chip. Chân chip được "đẩy" (Push) lên mức cao.
+  + Khi cấu hình chân ở mức logic 0 (0V): PMOS sẽ MỞ (Ngắt điện) và NMOS sẽ ĐÓNG (Dẫn điện). Chân chip được thông với đất (GND) qua NMOS. Dòng điện bên ngoài bị "kéo" (Pull) hết xuống đất.
+- Lưu ý: Hai transistor này luôn hoạt động nghịch pha, không bao giờ cùng đóng một lúc để tránh hiện tượng ngắn mạch (chập nguồn).
+
+1.2: Chế độ Input Pull-up và hiện tượng Floating (Lơ lửng):
+- Khi nào cần Input Pull-up: Được sử dụng khi kết nối vi điều khiển với các thiết bị ngoại vi có dạng "tiếp điểm hở" như nút nhấn cơ khí. Khi nút chưa được bấm (mạch hở), điện trở Pull-up tích hợp bên trong chip sẽ chủ động kéo chân GPIO lên mức 3.3V cố định giúp chip luôn đọc được mức logic 1 ổn định, tránh bị nhiễu.
+- Hiện tượng khi để chân lơ lửng (Floating): Nếu một chân cấu hình là Input nhưng không bật Pull-up/Pull-down và không kết nối vào đâu, chân chip này sẽ đóng vai trò như một chiếc "ăng-ten" thu nhỏ. Nó sẽ tự động hấp thụ các sóng điện từ trường từ môi trường xung quanh (sóng Wifi, điện lưới, tĩnh điện cơ thể).
+  -> Kết quả: Giá trị đọc được từ thanh ghi dữ liệu đầu vào (IDR) sẽ nhảy loạn xạ, ngẫu nhiên liên tục giữa 0 và 1, khiến phần mềm xử lý sai logic (tưởng người dùng đang bấm/nhả nút liên tục).
+
+------------------------------------------------------------------------
+Task 2 (Quy trình Cấu hình ngoại vi): Tầm quan trọng của Xung nhịp (Clock)
+------------------------------------------------------------------------
+
+- Tại sao nhà sản xuất chip (ST) lại mặc định tắt toàn bộ Clock của ngoại vi khi vừa reset chip?
+  + Lý do cốt lõi là để TIẾT KIỆM ĐIỆN NĂNG tối đa. Một con chip STM32 tích hợp rất nhiều khối ngoại vi lớn nhỏ (GPIO, UART, ADC, Timer, I2C...). Mỗi khi một khối có xung nhịp (Clock) cấp vào, các bóng bán dẫn bên trong nó sẽ phải đóng ngắt liên tục và tiêu thụ năng lượng động. Nếu bật sẵn tất cả, chip sẽ cực kỳ tốn pin và tỏa nhiệt vô ích ngay cả khi ứng dụng không dùng tới. ST thiết kế mặc định tắt để hệ thống đạt hiệu suất tiêu thụ điện tối ưu nhất (dùng đến đâu bật đến đấy).
+
+- Chuyện gì xảy ra nếu bạn cấu hình các thanh ghi chức năng của GPIO mà quên bật Clock cho Port đó?
+  + Mọi câu lệnh cấu hình phía sau (tác động vào các thanh ghi cấu hình như CRL, CRH, ODR...) đều BỊ VÔ HIỆU HÓA. Chân chip hoàn toàn trơ ra, giữ nguyên trạng thái reset mặc định và không có bất kỳ phản hồi nào theo code.
+  + Bản chất vật lý: Các thanh ghi cấu hình chức năng được xây dựng từ các mạch lật (Flip-Flop), chúng bắt buộc phải có xung Clock kích hoạt thì mới có thể dịch chuyển trạng thái và lưu trữ dữ liệu mới nạp vào. Khi quên bật Clock, các thanh ghi này giống như một căn phòng bị khóa chặt và cắt điện; dữ liệu cấu hình từ CPU không thể ghi vào được.

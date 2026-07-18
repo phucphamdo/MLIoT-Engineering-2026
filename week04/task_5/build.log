@@ -1,0 +1,75 @@
+-- The C compiler identification is GNU 14.2.1
+-- The CXX compiler identification is GNU 14.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/arm-none-eabi-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/arm-none-eabi-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Build type: Debug
+-- The ASM compiler identification is GNU
+-- Found assembler: C:/Program Files (x86)/Arm GNU Toolchain arm-none-eabi/14.2 rel1/bin/arm-none-eabi-gcc.exe
+-- Configuring done (5.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: C:/Users/HONG ANH/Documents/task_5/build
+[1/45] Building ASM object CMakeFiles/stm32f103_aht20_baremetal.dir/startup_stm32f103xb.s.obj
+[2/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/system_stm32f1xx.c.obj
+[3/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal.c.obj
+[4/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_adc.c.obj
+[5/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_adc_ex.c.obj
+[6/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_can.c.obj
+[7/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_cec.c.obj
+[8/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_cortex.c.obj
+[9/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_crc.c.obj
+[10/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_dac.c.obj
+[11/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_dac_ex.c.obj
+[12/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_dma.c.obj
+[13/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_eth.c.obj
+[14/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_exti.c.obj
+[15/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_flash.c.obj
+[16/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_flash_ex.c.obj
+[17/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_gpio.c.obj
+[18/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_gpio_ex.c.obj
+[19/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_hcd.c.obj
+[20/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_i2c.c.obj
+[21/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_i2s.c.obj
+[22/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_irda.c.obj
+[23/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_iwdg.c.obj
+[24/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_mmc.c.obj
+[25/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_nand.c.obj
+[26/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_nor.c.obj
+[27/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_pccard.c.obj
+[28/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/main.c.obj
+C:/Users/HONG ANH/Documents/task_5/main.c: In function 'assert_failed':
+C:/Users/HONG ANH/Documents/task_5/main.c:9:29: warning: unused parameter 'file' [-Wunused-parameter]
+    9 | void assert_failed(uint8_t *file, uint32_t line)
+      |                    ~~~~~~~~~^~~~
+C:/Users/HONG ANH/Documents/task_5/main.c:9:44: warning: unused parameter 'line' [-Wunused-parameter]
+    9 | void assert_failed(uint8_t *file, uint32_t line)
+      |                                   ~~~~~~~~~^~~~
+[29/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_pcd.c.obj
+[30/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_pcd_ex.c.obj
+[31/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_pwr.c.obj
+[32/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_rcc.c.obj
+[33/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_rcc_ex.c.obj
+[34/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_rtc.c.obj
+[35/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_rtc_ex.c.obj
+[36/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_sd.c.obj
+[37/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_smartcard.c.obj
+[38/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_spi.c.obj
+[39/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_sram.c.obj
+[40/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_tim.c.obj
+[41/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_tim_ex.c.obj
+[42/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_uart.c.obj
+[43/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_usart.c.obj
+[44/45] Building C object CMakeFiles/stm32f103_aht20_baremetal.dir/stm32f1xx_hal_wwdg.c.obj
+[45/45] Linking C executable stm32f103_aht20_baremetal.elf
+Memory region         Used Size  Region Size  %age Used
+             RAM:        1584 B        20 KB      7.73%
+           FLASH:        3912 B        64 KB      5.97%
+   text	   data	    bss	    dec	    hex	filename
+   3900	     12	   1572	   5484	   156c	C:/Users/HONG ANH/Documents/task_5/build/stm32f103_aht20_baremetal.elf
