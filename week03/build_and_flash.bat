@@ -7,7 +7,7 @@ set STM32_CLI_PATH=D:\STM32CubeProgrammer\bin\STM32_Programmer_CLI.exe
 
 set PROJECT_NAME=stm32f103_aht20_baremetal
 set BUILD_DIR=build
-set BIN_FILE=%BUILD_DIR%\%PROJECT_NAME%.bin
+set BIN_FILE=%BUILD_DIR%\app_firmware.bin
 set LOG_FILE=build.log
 set WATCH_MODE=0
 if "%~1"=="--watch" set WATCH_MODE=1

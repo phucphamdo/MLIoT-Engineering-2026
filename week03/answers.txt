@@ -1,0 +1,39 @@
+TASK 1: Phân tích Toolchain
+
+1.1 Công dụng của các công cụ:
+* CMake: Là "người điều phối", giúp tạo ra các tập tin cấu hình build (build files) dựa trên yêu cầu của lập trình viên mà không phụ thuộc vào IDE cụ thể.
+* Ninja: Là "thợ xây", nhận cấu hình từ CMake để thực hiện biên dịch thực tế một cách cực kỳ nhanh chóng.
+* Compiler (arm-none-eabi-gcc): Là "dịch giả", chuyển đổi ngôn ngữ C (con người hiểu) sang mã máy (chip hiểu).
+* STM32_Programmer_CLI: Là "người đưa thư", làm nhiệm vụ nạp file mã máy vào bộ nhớ Flash của chip thông qua phần cứng ST-Link.
+
+1.2 Trình tự logic:
+Trình tự diễn ra là: CMake -> Ninja -> Compiler -> STM32_Programmer_CLI.
+1. CMake chạy trước để tạo ra các quy tắc build cho Ninja.
+2. Ninja đọc quy tắc, gọi Compiler biên dịch từng file nguồn thành file đối tượng (.o).
+3. Compiler trả kết quả cho Ninja, Ninja tiếp tục gọi Linker để gộp các file .o thành file thực thi cuối (.bin).
+4. Cuối cùng, STM32_Programmer_CLI lấy file .bin đó nạp vào chip.
+
+TASK 2: Luồng Biên dịch & Tối ưu hóa
+
+2.1 Tại sao cần Linker?
+Các file .o chỉ là các mảnh rời rạc, chưa biết địa chỉ bộ nhớ cụ thể để chạy. Linker đóng vai trò "người lắp ghép", kết nối các mảnh đó, gán địa chỉ cụ thể cho hàm/biến và tạo ra file .bin hoàn chỉnh (có cấu trúc bộ nhớ). File .o là mã máy chưa định hình, còn file .bin là chương trình đã sẵn sàng để chạy trên phần cứng.
+
+2.2 Cơ chế Incremental Build của Ninja:
+Ninja sử dụng Timestamp (thời gian sửa đổi) của file. Nó so sánh thời gian của file nguồn (.c) với file đối tượng (.o) tương ứng. Nếu file .c mới hơn, nó hiểu là bạn vừa sửa code, nên chỉ cần dịch lại đúng file đó rồi cập nhật lại file thực thi. Việc này giúp bỏ qua hàng trăm file không thay đổi, tiết kiệm thời gian đáng kể.
+
+TASK 3: Bản đồ bộ nhớ & Linker Script
+
+3.1 LMA vs VMA:
+* LMA (Load Memory Address): Là nơi chứa dữ liệu khi chip mất điện (trong Flash).
+* VMA (Virtual/Runtime Memory Address): Là nơi dữ liệu thực sự "sống" và hoạt động khi chip đang chạy (trong RAM).
+* Tại sao cần cả hai? Flash không thể ghi dữ liệu linh hoạt như RAM, nên các biến cần khởi tạo phải lưu ở Flash (LMA). Khi khởi động, hệ thống cần chép dữ liệu từ Flash vào RAM (VMA) để CPU có thể truy xuất và thay đổi giá trị biến trong quá trình chạy.
+
+3.2 Nếu thiếu Startup code (không chép dữ liệu):
+Các biến toàn cục có khởi tạo (ví dụ: int count = 10;) sẽ không nhận được giá trị mong muốn. Thay vì là 10, chúng sẽ chứa các giá trị rác trong RAM tại thời điểm đó, dẫn đến chương trình chạy sai logic ngay lập tức sau khi reset.
+
+TASK 4: Câu lệnh hệ thống
+
+4.1: Câu lệnh CMake cấu hình project, ép dùng generator Ninja, output vào thư mục build:
+  cmake -B build -G Ninja
+4.2: Câu lệnh Ninja để build sau khi configure xong
+  cmake --build build 
