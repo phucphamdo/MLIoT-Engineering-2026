@@ -1,68 +1,57 @@
-# Bài tập — Khóa hè Embedded C 2026
+# Embedded C Firmware Architecture & CLI Toolchain Engineering Portfolio
 
-Repo **gốc (upstream)** chứa đề bài và khung nộp bài của khóa học — Machine Learning & IoT Lab, HCMUT.
+[![Institution](https://img.shields.io/badge/HCMUT_(VNU--HCM)-Machine_Learning_%26_IoT_Lab-0284C7?style=flat-square)](https://github.com/mliotlab)
+[![Target](https://img.shields.io/badge/Target_MCU-STM32F103C8T6_(ARM_Cortex--M3)-03234B?style=flat-square&logo=stmicroelectronics&logoColor=white)](./week04)
+[![Language](https://img.shields.io/badge/Language-Embedded_C_(C99_%2F_CMSIS_%2F_HAL)-00599C?style=flat-square&logo=c&logoColor=white)](./week01)
+[![Build](https://img.shields.io/badge/Build_Pipeline-CMake_%2B_Ninja_%2B_STM32__Programmer__CLI-059669?style=flat-square&logo=cmake&logoColor=white)](./week03)
 
-> 📅 21/6 – 30/8/2026 · Chủ nhật
+## Overview
+
+This repository contains my firmware implementations, memory-architecture analyses, headless cross-compilation scripts, and STM32 hardware peripheral exercises completed for the **Embedded C Intensive Engineering Program (2026)** at the **Machine Learning & IoT Lab (MLIoT Lab — Ho Chi Minh City University of Technology, VNU-HCM)**.
+
+Rather than relying on auto-generated IDE wrappers, the modules emphasize **deterministic memory safety**, **register-level bitwise manipulation**, **`volatile` memory-mapped I/O semantics**, **headless CLI build/flash automation**, and **from-scratch STM32F103 HAL/CMSIS project integration**.
 
 ---
 
-## 🚀 Hướng dẫn cho học viên (luồng Fork)
+## Module Architecture & Technical Breakdown
 
-### Bước 1 — Fork repo gốc
-Vào repo này trên GitHub, bấm nút **Fork** (góc trên bên phải) → GitHub tạo một **repo cá nhân** của bạn (đây là remote `origin`).
+| Module | Engineering Focus | Key Implementation & Architectural Highlights |
+| :---: | :--- | :--- |
+| **[`week01/`](./week01)** | **Industrial Furnace Safety FSM & MMIO Bitwise Control** | Little-endian configuration packet deserialization via safe pointer dereferencing; `volatile int16_t*` hardware sensor register casting to prevent compiler dead-load optimization; non-destructive clear-then-set 8-bit control register masking (`*reg &= ~0x03`); 3-state thermal safety Finite State Machine (`STATE_SAFE` → `STATE_WARNING` → `STATE_EMERGENCY`). |
+| **[`week02/`](./week02)** | **Smart E-Bike 16-Bit Register Unions & Memory Layout** | Hardware status register modeling via `union` + exact bit-field packing (`PWR_ON [0]`, `ASSIST_LEVEL [2:1]`, `LIGHT_BRIGHT [6:3]`, fault flags); function-pointer dispatch tables; stack vs. static memory allocation and struct padding alignment analysis. |
+| **[`week03/`](./week03)** | **Headless CLI Cross-Compilation & Flash Automation** | End-to-end automated firmware pipeline (`build_and_flash.bat`) orchestrating **CMake** configuration, **Ninja** incremental parallel builds, **`arm-none-eabi-gcc`** cross-compilation/linking, and **`STM32_Programmer_CLI`** ST-LINK hardware flashing without GUI IDEs. |
+| **[`week04/`](./week04)** | **STM32F103 GPIO Internals & Matrix Keypad Scanning** | From-scratch integration of `STM32CubeF1` CMSIS/HAL drivers, custom linker script (`STM32F103XX_FLASH.ld`), and Cortex-M3 startup assembly (`startup_stm32f103xb.s`); PMOS/NMOS push-pull vs. open-drain electrical analysis; non-blocking matrix keypad row/column scanning validated on physical STM32 Blue Pill hardware (`video_demo/`). |
 
-### Bước 2 — Clone fork của bạn về máy
-```bash
-git clone https://github.com/<ten-cua-ban>/mliot-embeddedc-2026-hw.git
-cd mliot-embeddedc-2026-hw
+---
+
+## Repository Structure
+
+```text
+mliot-embeddedc-2026-hw/
+├── week01/                 # Pointers, volatile MMIO, bitwise masking & Furnace Safety FSM
+├── week02/                 # 16-bit Union/Bit-fields, struct alignment & Smart E-Bike architecture
+├── week03/                 # Headless CMake + Ninja + arm-none-eabi-gcc + STM32_Programmer_CLI pipeline
+└── week04/                 # From-scratch STM32F103 GPIO & Matrix Keypad firmware (Tasks 3–5 + Hardware Demos)
 ```
 
-### Bước 3 — Thêm remote `upstream` trỏ về repo gốc
-```bash
-git remote add upstream https://github.com/mliotlab/mliot-embeddedc-2026-hw.git
-git remote -v          # kiem tra: co origin (fork cua ban) va upstream (repo goc)
-```
+---
 
-> **Hai remote:** `origin` = fork cá nhân của bạn · `upstream` = repo gốc của Lab.
+## Building & Running
+
+- **Host-Simulated Modules (`week01`, `week02`):**
+  ```bash
+  gcc -std=c99 -Wall -Wextra week01/main.c -o furnace_fsm && ./furnace_fsm
+  gcc -std=c99 -Wall -Wextra week02/main.c -o smart_bike && ./smart_bike
+  ```
+- **Target STM32F103 Firmware (`week03`, `week04`):**
+  ```bash
+  cd week04/task_3
+  .\build_and_flash.bat
+  ```
 
 ---
 
-## 🔄 Mỗi buổi học
+## Author & Acknowledgments
 
-### Lấy đề mới (cập nhật từ repo gốc)
-Đề bài của các buổi được thêm dần vào repo gốc. Trước mỗi buổi, đồng bộ:
-```bash
-git pull upstream main
-```
-
-### Làm bài & nộp
-Truy cập vào thư mục tuần tương ứng (`weekXX/`), đọc đề bài và hướng dẫn trong file `REQUIREMENT.md`, hoàn thành bài tập theo file mẫu `main.c` có sẵn, rồi đẩy lên fork cá nhân:
-```bash
-git add week01/
-git commit -m "week01: hoan thanh bai tap buoi 1"
-git push origin main
-```
-
-### Nộp bài cho mentor
-- Cách 1 (mặc định): gửi **link repo cá nhân (fork)** của bạn trên Discord để mentor vào check.
-- Cách 2 (nếu mentor yêu cầu): tạo **Pull Request** từ fork của bạn về repo gốc để mentor review.
-
----
-
-## 📝 Quy ước nộp bài
-
-- Đặt bài làm vào **đúng thư mục tuần** (`weekXX/`).
-- Định dạng: file `.c`; đặt tên rõ ràng, ví dụ `buoi01_nguyenvana.c`.
-- Commit message rõ ràng: `week01: hoan thanh bai tap buoi 1`.
-- **Không commit** dữ liệu lớn / file nặng.
-
----
-
-## ℹ️ Ghi chú
-
-- Nếu `git pull upstream main` báo xung đột (conflict): thường do bạn sửa cùng file với repo gốc — giữ phần bài làm của bạn trong `weekXX/` và giải quyết conflict theo hướng dẫn của mentor.
-- Repo gốc nên để **Public** để học viên fork được.
-
----
-
-*Machine Learning & IoT Lab — Khoa Điện–Điện tử, Đại học Bách khoa - ĐHQG TP.HCM*
+- **Author:** Phạm Đỗ Hồng Phúc — Faculty of Computer Science & Engineering, HCMUT (VNU-HCM)
+- **Upstream Curriculum:** [Machine Learning & IoT Lab (`mliotlab/mliot-embeddedc-2026-hw`)](https://github.com/mliotlab/mliot-embeddedc-2026-hw)

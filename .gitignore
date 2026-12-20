@@ -1,0 +1,16 @@
+﻿# CMake & Ninja build outputs
+build/
+CMakeFiles/
+CMakeCache.txt
+*.ninja
+.ninja_*
+*.log
+
+# Compiled objects & temp runner files
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+tempCodeRunnerFile.*
