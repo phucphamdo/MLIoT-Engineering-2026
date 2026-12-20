@@ -1,3 +1,0 @@
-C:/Users/HONG ANH/Documents/task_5/build/CMakeFiles/stm32f103_aht20_baremetal.dir
-C:/Users/HONG ANH/Documents/task_5/build/CMakeFiles/edit_cache.dir
-C:/Users/HONG ANH/Documents/task_5/build/CMakeFiles/rebuild_cache.dir
